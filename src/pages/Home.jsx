@@ -27,9 +27,9 @@ export default function Home() {
     const handleFormSubmit = async (e) => {
         e.preventDefault();
 
-        const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-        const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-        const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+        const serviceId = 'service_94lts7c' //import.meta.env.VITE_EMAILJS_SERVICE_ID;
+        const templateId = 'template_ez8a9w8';//import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+        const publicKey = 'GxV7X1DyL8v7kzJDy';//import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
         if (!serviceId || !templateId || !publicKey) {
             setStatus({
@@ -707,9 +707,8 @@ export default function Home() {
                                     </button>
 
                                     {status.msg && (
-                                        <p className={`text-center text-xs font-bold pt-1 tracking-wide ${
-                                            status.type === 'success' ? 'text-emerald-500' : 'text-red-600'
-                                        }`}>
+                                        <p className={`text-center text-xs font-bold pt-1 tracking-wide ${status.type === 'success' ? 'text-emerald-500' : 'text-red-600'
+                                            }`}>
                                             {status.msg}
                                         </p>
                                     )}
