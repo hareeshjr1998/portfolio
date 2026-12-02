@@ -27,9 +27,9 @@ export default function Home() {
     const handleFormSubmit = async (e) => {
         e.preventDefault();
 
-        const serviceId = 'service_94lts7c' //import.meta.env.VITE_EMAILJS_SERVICE_ID;
-        const templateId = 'template_ez8a9w8';//import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-        const publicKey = 'GxV7X1DyL8v7kzJDy';//import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+        const serviceId = service_94lts7c || import.meta.env.VITE_EMAILJS_SERVICE_ID;
+        const templateId = template_ez8a9w8 || import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+        const publicKey = GxV7X1DyL8v7kzJDy || import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
         if (!serviceId || !templateId || !publicKey) {
             setStatus({
