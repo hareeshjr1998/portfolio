@@ -27,10 +27,14 @@ export default function Home() {
     const handleFormSubmit = async (e) => {
         e.preventDefault();
 
-        const serviceId = service_94lts7c || import.meta.env.VITE_EMAILJS_SERVICE_ID;
-        const templateId = template_ez8a9w8 || import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-        const publicKey = GxV7X1DyL8v7kzJDy || import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+        const serviceId =
+            import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_94lts7c";
 
+        const templateId =
+            import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_ez8a9w8";
+
+        const publicKey =
+            import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "GxV7X1DyL8v7kzJDy";
         if (!serviceId || !templateId || !publicKey) {
             setStatus({
                 loading: false,
