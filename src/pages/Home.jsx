@@ -27,19 +27,27 @@ export default function Home() {
     const handleFormSubmit = async (e) => {
         e.preventDefault();
 
-        const serviceId =
-            import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_94lts7c";
+        const resolveEnvValue = (value, fallback) =>
+            typeof value === 'string' && value.trim() ? value.trim() : fallback;
 
-        const templateId =
-            import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_ez8a9w8";
+        const serviceId = resolveEnvValue(
+            import.meta.env.VITE_EMAILJS_SERVICE_ID,
+            'service_94lts7c'
+        );
+        const templateId = resolveEnvValue(
+            import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+            'template_ez8a9w8'
+        );
+        const publicKey = resolveEnvValue(
+            import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+            'GxV7X1DyL8v7kzJDy'
+        );
 
-        const publicKey =
-            import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "GxV7X1DyL8v7kzJDy";
         if (!serviceId || !templateId || !publicKey) {
             setStatus({
                 loading: false,
                 type: 'error',
-                msg: 'EmailJS is not configured. Set VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, and VITE_EMAILJS_PUBLIC_KEY in frontend/.env.',
+                msg: 'EmailJS is not configured. Set VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, and VITE_EMAILJS_PUBLIC_KEY in .env or your deployment environment variables.',
             });
             return;
         }
