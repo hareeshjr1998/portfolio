@@ -224,9 +224,9 @@ function ReactorCore({ darkMode }) {
 
 export default function Hero3DCanvas({ darkMode }) {
     return (
-        <div className="relative w-full max-w-[540px] h-[280px] sm:h-[340px] lg:h-[360px] xl:h-[400px] mx-auto flex items-center justify-center select-none">
+        <div className="relative w-full max-w-[540px] h-[250px] sm:h-[340px] lg:h-[360px] xl:h-[400px] mx-auto flex items-center justify-center overflow-hidden select-none">
             {/* Ambient background glow ring */}
-            <div className="absolute w-64 h-64 sm:w-72 sm:h-72 rounded-full bg-red-600/10 blur-3xl pointer-events-none" />
+            <div className="absolute w-48 h-48 sm:w-72 sm:h-72 rounded-full bg-red-600/10 blur-3xl pointer-events-none" />
 
             {/* WebGL 3D Canvas */}
             <Canvas

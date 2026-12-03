@@ -44,7 +44,7 @@ export default function AnimatedTerminal({ darkMode }) {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className={`w-full max-w-sm p-5 rounded-2xl font-mono text-xs border shadow-2xl backdrop-blur-md transition-all duration-300 ${darkMode
+            className={`w-full max-w-sm p-4 sm:p-5 rounded-2xl font-mono text-[11px] sm:text-xs border shadow-2xl backdrop-blur-md transition-all duration-300 ${darkMode
                 ? 'bg-[#0e0e12]/95 text-white border-neutral-800 shadow-red-950/20'
                 : 'bg-neutral-900 text-white border-neutral-800 shadow-xl'
                 }`}
@@ -62,7 +62,7 @@ export default function AnimatedTerminal({ darkMode }) {
             </div>
 
             {/* Terminal Animated Feed */}
-            <div className="space-y-1.5 min-h-[105px]">
+            <div className="space-y-1.5 min-h-[96px] sm:min-h-[105px] break-words">
                 {lines.map((line, idx) => (
                     <motion.p
                         key={idx}
