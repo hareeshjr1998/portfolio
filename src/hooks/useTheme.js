@@ -6,9 +6,9 @@ import { useState, useEffect } from 'react';
 export function useTheme() {
     const [darkMode, setDarkMode] = useState(() => {
         try {
-            return localStorage.getItem('theme') === 'dark';
+            return localStorage.getItem('theme') !== 'light';
         } catch {
-            return false;
+            return true;
         }
     });
 
