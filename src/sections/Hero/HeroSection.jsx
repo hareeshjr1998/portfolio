@@ -11,6 +11,7 @@ import {
     staggerContainer,
     staggerItem,
 } from '../../animations/animationVariants';
+import { webStrandDraw } from '../../animations/spiderManAnimations';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 const Hero3DCanvas = lazy(() => import('../../components/layout/Hero3DCanvas'));
@@ -34,6 +35,46 @@ export default function HeroSection({ profile, darkMode }) {
             id="hero"
             className="relative scroll-mt-20 min-h-[calc(100vh-4rem)] pt-24 pb-12 lg:pt-24 lg:pb-12 px-4 sm:px-6 max-w-7xl mx-auto flex items-center overflow-hidden"
         >
+            {/* Subtle Spider-Man Web Corner Silk Accent */}
+            <svg
+                viewBox="0 0 180 180"
+                aria-hidden="true"
+                className={`pointer-events-none absolute top-16 left-0 w-32 h-32 sm:w-44 sm:h-44 -z-10 ${
+                    darkMode ? 'text-red-500/20' : 'text-red-600/15'
+                }`}
+            >
+                <g fill="none" stroke="currentColor" strokeWidth="1.1">
+                    <motion.line
+                        x1="0"
+                        y1="0"
+                        x2="170"
+                        y2="25"
+                        variants={reducedMotion ? undefined : webStrandDraw}
+                        initial={reducedMotion ? false : 'hidden'}
+                        animate="visible"
+                    />
+                    <motion.line
+                        x1="0"
+                        y1="0"
+                        x2="140"
+                        y2="96"
+                        variants={reducedMotion ? undefined : webStrandDraw}
+                        initial={reducedMotion ? false : 'hidden'}
+                        animate="visible"
+                    />
+                    <motion.line
+                        x1="0"
+                        y1="0"
+                        x2="70"
+                        y2="160"
+                        variants={reducedMotion ? undefined : webStrandDraw}
+                        initial={reducedMotion ? false : 'hidden'}
+                        animate="visible"
+                    />
+                    <path d="M 55 8 Q 40 42 22 52 M 108 16 Q 78 72 44 102" />
+                </g>
+            </svg>
+
             {/* Floating ambient background accent */}
             {!reducedMotion && (
                 <motion.div

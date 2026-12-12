@@ -1,0 +1,55 @@
+@keyframes roadmap-dash-flow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes checkpoint-ring-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.15;
+  }
+}
+
+.roadmap-dash-flow {
+  animation: roadmap-dash-flow 2.4s linear infinite;
+}
+
+.checkpoint-pulse-ring {
+  animation: checkpoint-ring-pulse 2.2s ease-in-out infinite;
+}
+
+.roadmap-scroll-track {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(220, 38, 38, 0.55) rgba(255, 255, 255, 0.06);
+}
+
+.roadmap-scroll-track::-webkit-scrollbar {
+  height: 8px;
+}
+
+.roadmap-scroll-track::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 9999px;
+}
+
+.roadmap-scroll-track::-webkit-scrollbar-thumb {
+  background: rgba(220, 38, 38, 0.55);
+  border-radius: 9999px;
+}
+
+.roadmap-scroll-track::-webkit-scrollbar-thumb:hover {
+  background: rgba(220, 38, 38, 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roadmap-dash-flow,
+  .checkpoint-pulse-ring {
+    animation: none !important;
+  }
+}

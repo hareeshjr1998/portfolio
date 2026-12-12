@@ -1,0 +1,76 @@
+@keyframes web-pulse {
+  0%,
+  100% {
+    opacity: 0.28;
+    filter: drop-shadow(0 0 4px rgba(220, 38, 38, 0.25));
+  }
+  50% {
+    opacity: 0.62;
+    filter: drop-shadow(0 0 10px rgba(220, 38, 38, 0.5));
+  }
+}
+
+@keyframes web-particle-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(6px, -12px, 0);
+    opacity: 0.85;
+  }
+}
+
+@keyframes spidey-swing-idle {
+  0%,
+  100% {
+    transform: rotate(-3.5deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+
+.web-glow-animate {
+  animation: web-pulse 5.5s ease-in-out infinite;
+}
+
+.web-particle {
+  animation: web-particle-float 6s ease-in-out infinite;
+}
+
+.spidey-pendulum {
+  transform-origin: top center;
+  animation: spidey-swing-idle 4.8s ease-in-out infinite;
+}
+
+.spider-web-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spider-web-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 54px;
+  height: 54px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background-image: radial-gradient(circle at 100% 0%, rgba(220, 38, 38, 0.22), transparent 70%);
+}
+
+.spider-web-card:hover::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .web-glow-animate,
+  .web-particle,
+  .spidey-pendulum {
+    animation: none !important;
+  }
+}

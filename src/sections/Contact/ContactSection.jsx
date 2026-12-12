@@ -7,13 +7,48 @@ import { staggerContainer, staggerItem } from '../../animations/animationVariant
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { sendContactEmail } from '../../services/emailService';
 
+function ContactMethodIcon({ type }) {
+    switch (type) {
+        case 'email':
+            return (
+                <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+            );
+        case 'phone':
+            return (
+                <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+            );
+        case 'linkedin':
+            return (
+                <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45c-.9 0-1.63.73-1.63 1.63 0 .9.73 1.63 1.63 1.63.9 0 1.63-.73 1.63-1.63 0-.9-.73-1.63-1.63-1.63Z" />
+                </svg>
+            );
+        case 'location':
+        default:
+            return (
+                <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+            );
+    }
+}
+
 export default function ContactSection({ contact, profileName, darkMode }) {
     const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
     const [status, setStatus] = useState({ loading: false, type: '', msg: '' });
+    const [webPulse, setWebPulse] = useState(false);
     const reducedMotion = useReducedMotion();
 
     const handleFormSubmit = async (e) => {
         e.preventDefault();
+        setWebPulse(true);
+        setTimeout(() => setWebPulse(false), 550);
+
         setStatus({ loading: true, type: '', msg: '' });
 
         try {
@@ -29,7 +64,7 @@ export default function ContactSection({ contact, profileName, darkMode }) {
         }
     };
 
-    const contactBadgeClass = `group flex items-center gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-xl border transition-all duration-300 ${
+    const contactBadgeClass = `spider-web-card group flex items-center gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-xl border transition-all duration-300 ${
         darkMode
             ? 'bg-neutral-900/60 border-neutral-800 hover:border-red-600/40'
             : 'bg-neutral-50 border-neutral-200 hover:border-red-300'
@@ -40,6 +75,38 @@ export default function ContactSection({ contact, profileName, darkMode }) {
             ? 'bg-neutral-950/60 border-neutral-800 focus:border-red-600 text-white placeholder-neutral-500'
             : 'bg-neutral-50 border-neutral-200 focus:border-red-600 text-neutral-900 placeholder-neutral-400'
     }`;
+
+    const contactMethods = [
+        {
+            id: 'email',
+            label: 'Email',
+            value: contact.email,
+            href: `mailto:${contact.email}`,
+            iconClass: 'bg-red-950/40 text-red-500 group-hover:scale-110 group-hover:-rotate-6',
+        },
+        {
+            id: 'phone',
+            label: 'Phone',
+            value: contact.phoneDisplay,
+            href: `tel:${contact.phone}`,
+            iconClass: 'bg-emerald-950/40 text-emerald-500 group-hover:scale-110 group-hover:rotate-6',
+        },
+        {
+            id: 'linkedin',
+            label: 'LinkedIn',
+            value: contact.linkedinHandle,
+            href: contact.linkedin,
+            external: true,
+            iconClass: 'bg-blue-950/40 text-blue-500 group-hover:scale-110 group-hover:-rotate-6',
+        },
+        {
+            id: 'location',
+            label: 'Location',
+            value: contact.location,
+            href: null,
+            iconClass: 'bg-red-950/40 text-red-500',
+        },
+    ];
 
     return (
         <section
@@ -75,7 +142,7 @@ export default function ContactSection({ contact, profileName, darkMode }) {
                         </p>
                     </div>
 
-                    {/* Contact Badges */}
+                    {/* Deduplicated Contact Badges */}
                     <motion.div
                         variants={reducedMotion ? undefined : staggerContainer}
                         initial={reducedMotion ? false : 'hidden'}
@@ -83,147 +150,55 @@ export default function ContactSection({ contact, profileName, darkMode }) {
                         viewport={VIEWPORT_LIST}
                         className="space-y-3 sm:space-y-4 pt-2"
                     >
-                        <motion.a
-                            variants={reducedMotion ? undefined : staggerItem}
-                            whileHover={reducedMotion ? undefined : { x: 4 }}
-                            href={`mailto:${contact.email}`}
-                            className={contactBadgeClass}
-                        >
-                            <div className="p-3 rounded-lg bg-red-950/40 text-red-500 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6">
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    className="w-5 h-5"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    stroke="currentColor"
-                                    strokeWidth={1.8}
-                                >
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                                    />
-                                </svg>
-                            </div>
-                            <div className="min-w-0 flex-1 overflow-hidden">
-                                <span className="text-[10px] font-bold tracking-wider text-neutral-500 uppercase block">
-                                    Email
-                                </span>
-                                <span
-                                    className={`text-xs sm:text-sm font-medium truncate block ${
-                                        darkMode ? 'text-neutral-200' : 'text-neutral-900'
-                                    }`}
-                                >
-                                    {contact.email}
-                                </span>
-                            </div>
-                        </motion.a>
+                        {contactMethods.map((item) => {
+                            const content = (
+                                <>
+                                    <div
+                                        className={`p-3 rounded-lg flex items-center justify-center shrink-0 transition-transform duration-200 ${item.iconClass}`}
+                                    >
+                                        <ContactMethodIcon type={item.id} />
+                                    </div>
+                                    <div className="min-w-0 flex-1 overflow-hidden">
+                                        <span className="text-[10px] font-bold tracking-wider text-neutral-500 uppercase block">
+                                            {item.label}
+                                        </span>
+                                        <span
+                                            className={`text-xs sm:text-sm font-medium truncate block ${
+                                                darkMode ? 'text-neutral-200' : 'text-neutral-900'
+                                            }`}
+                                        >
+                                            {item.value}
+                                        </span>
+                                    </div>
+                                </>
+                            );
 
-                        <motion.a
-                            variants={reducedMotion ? undefined : staggerItem}
-                            whileHover={reducedMotion ? undefined : { x: 4 }}
-                            href={`tel:${contact.phone}`}
-                            className={contactBadgeClass}
-                        >
-                            <div className="p-3 rounded-lg bg-emerald-950/40 text-emerald-500 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6">
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    className="w-5 h-5"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    stroke="currentColor"
-                                    strokeWidth={1.8}
-                                >
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                                    />
-                                </svg>
-                            </div>
-                            <div className="min-w-0 flex-1 overflow-hidden">
-                                <span className="text-[10px] font-bold tracking-wider text-neutral-500 uppercase block">
-                                    Phone
-                                </span>
-                                <span
-                                    className={`text-xs sm:text-sm font-medium truncate block ${
-                                        darkMode ? 'text-neutral-200' : 'text-neutral-900'
-                                    }`}
-                                >
-                                    {contact.phoneDisplay}
-                                </span>
-                            </div>
-                        </motion.a>
+                            if (!item.href) {
+                                return (
+                                    <motion.div
+                                        key={item.id}
+                                        variants={reducedMotion ? undefined : staggerItem}
+                                        className={contactBadgeClass}
+                                    >
+                                        {content}
+                                    </motion.div>
+                                );
+                            }
 
-                        <motion.a
-                            variants={reducedMotion ? undefined : staggerItem}
-                            whileHover={reducedMotion ? undefined : { x: 4 }}
-                            href={contact.linkedin}
-                            target="_blank"
-                            rel="noreferrer"
-                            className={contactBadgeClass}
-                        >
-                            <div className="p-3 rounded-lg bg-blue-950/40 text-blue-500 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6">
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    className="w-5 h-5 fill-current"
-                                    viewBox="0 0 24 24"
+                            return (
+                                <motion.a
+                                    key={item.id}
+                                    variants={reducedMotion ? undefined : staggerItem}
+                                    whileHover={reducedMotion ? undefined : { x: 4 }}
+                                    href={item.href}
+                                    target={item.external ? '_blank' : undefined}
+                                    rel={item.external ? 'noreferrer' : undefined}
+                                    className={contactBadgeClass}
                                 >
-                                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45c-.9 0-1.63.73-1.63 1.63 0 .9.73 1.63 1.63 1.63.9 0 1.63-.73 1.63-1.63 0-.9-.73-1.63-1.63-1.63Z" />
-                                </svg>
-                            </div>
-                            <div className="min-w-0 flex-1 overflow-hidden">
-                                <span className="text-[10px] font-bold tracking-wider text-neutral-500 uppercase block">
-                                    LinkedIn
-                                </span>
-                                <span
-                                    className={`text-xs sm:text-sm font-medium truncate block ${
-                                        darkMode ? 'text-neutral-200' : 'text-neutral-900'
-                                    }`}
-                                >
-                                    {contact.linkedinHandle}
-                                </span>
-                            </div>
-                        </motion.a>
-
-                        <motion.div
-                            variants={reducedMotion ? undefined : staggerItem}
-                            className={contactBadgeClass}
-                        >
-                            <div className="p-3 rounded-lg bg-red-950/40 text-red-500 flex items-center justify-center shrink-0">
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    className="w-5 h-5"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    stroke="currentColor"
-                                    strokeWidth={1.8}
-                                >
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                                    />
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                                    />
-                                </svg>
-                            </div>
-                            <div className="min-w-0 flex-1 overflow-hidden">
-                                <span className="text-[10px] font-bold tracking-wider text-neutral-500 uppercase block">
-                                    Location
-                                </span>
-                                <span
-                                    className={`text-xs sm:text-sm font-medium truncate block ${
-                                        darkMode ? 'text-neutral-200' : 'text-neutral-900'
-                                    }`}
-                                >
-                                    {contact.location}
-                                </span>
-                            </div>
-                        </motion.div>
+                                    {content}
+                                </motion.a>
+                            );
+                        })}
                     </motion.div>
                 </ScrollReveal>
 
@@ -326,11 +301,17 @@ export default function ContactSection({ contact, profileName, darkMode }) {
                                 whileHover={reducedMotion || status.loading ? undefined : { y: -2, scale: 1.01 }}
                                 whileTap={reducedMotion || status.loading ? undefined : { scale: 0.98 }}
                                 transition={SPRING_SNAPPY}
-                                className="w-full flex items-center justify-center gap-2 py-3.5 bg-red-600 hover:bg-red-700 text-white font-bold text-xs uppercase tracking-widest rounded-lg transition-colors shadow-md shadow-red-600/30 cursor-pointer disabled:opacity-50"
+                                className="group relative overflow-hidden w-full flex items-center justify-center gap-2 py-3.5 bg-red-600 hover:bg-red-700 text-white font-bold text-xs uppercase tracking-widest rounded-lg transition-colors shadow-md shadow-red-600/30 cursor-pointer disabled:opacity-50"
                             >
+                                {webPulse && !reducedMotion && (
+                                    <span
+                                        aria-hidden="true"
+                                        className="absolute inset-0 bg-white/25 animate-ping pointer-events-none"
+                                    />
+                                )}
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
-                                    className="w-4 h-4 -rotate-45 -mt-0.5"
+                                    className="w-4 h-4 -rotate-45 -mt-0.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                                     fill="none"
                                     viewBox="0 0 24 24"
                                     stroke="currentColor"

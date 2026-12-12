@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "./animations.css";
+@import "./spiderMan.css";
+@import "./roadmap.css";
 
 @layer base {
   html {

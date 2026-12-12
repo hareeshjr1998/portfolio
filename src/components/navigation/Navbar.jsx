@@ -47,8 +47,8 @@ export default function Navbar({ darkMode, setDarkMode }) {
                 </motion.a>
 
                 {/* Right: Desktop Links + Theme Toggle + Mobile Menu Button */}
-                <div className="flex items-center gap-2.5 sm:gap-4 md:gap-6">
-                    <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-2 lg:gap-3">
+                <div className="flex items-center gap-2.5 sm:gap-4 md:gap-5">
+                    <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1.5 lg:gap-2.5">
                         {NAV_LINKS.map((link) => {
                             const isActive = activeSection === link.id;
                             return (
@@ -76,13 +76,26 @@ export default function Navbar({ darkMode, setDarkMode }) {
                                         />
                                     )}
                                     <span>{link.label}</span>
-                                    <span
-                                        className={`absolute left-3 right-3 bottom-0.5 h-[2px] bg-red-600 origin-left transition-transform duration-300 ${
+
+                                    {/* Animated Spider-Web Underline */}
+                                    <svg
+                                        viewBox="0 0 80 8"
+                                        aria-hidden="true"
+                                        className={`absolute left-2 right-2 -bottom-0.5 h-2 w-[calc(100%-16px)] text-red-600 origin-left transition-transform duration-300 ${
                                             isActive
                                                 ? 'scale-x-100'
                                                 : 'scale-x-0 group-hover:scale-x-100'
                                         }`}
-                                    />
+                                        preserveAspectRatio="none"
+                                    >
+                                        <path
+                                            d="M 0 4 Q 20 1 40 4 Q 60 7 80 4"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="2"
+                                        />
+                                        <circle cx="40" cy="4" r="2.2" fill="currentColor" />
+                                    </svg>
                                 </a>
                             );
                         })}

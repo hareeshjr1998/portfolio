@@ -42,17 +42,29 @@ export default function ProjectsSection({ projects, darkMode }) {
                             <TiltCard
                                 maxTilt={3.5}
                                 scaleOnHover={1.015}
-                                className={`group relative overflow-hidden h-full p-5 sm:p-6 md:p-8 rounded-2xl border transition-colors duration-300 flex flex-col justify-between ${
+                                className={`spider-web-card group relative overflow-hidden h-full p-5 sm:p-6 md:p-8 rounded-2xl border transition-colors duration-300 flex flex-col justify-between ${
                                     darkMode
                                         ? 'bg-neutral-900/85 backdrop-blur-md border-neutral-800 hover:border-red-500/40 shadow-xl'
                                         : 'bg-white/95 backdrop-blur-md border-neutral-200 shadow-sm hover:shadow-lg hover:border-red-300'
                                 }`}
                             >
-                                {/* Subtle hover background sheen & scale layer */}
+                                {/* Subtle hover background sheen & web corner overlay */}
                                 <div
                                     aria-hidden="true"
                                     className="pointer-events-none absolute -right-12 -top-12 w-40 h-40 rounded-full bg-red-600/10 blur-2xl opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-125 transition-all duration-700 ease-out"
                                 />
+                                <svg
+                                    viewBox="0 0 80 80"
+                                    aria-hidden="true"
+                                    className="pointer-events-none absolute top-0 right-0 w-16 h-16 text-red-600/25 opacity-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+                                >
+                                    <path
+                                        d="M 80 0 L 16 10 M 80 0 L 28 48 M 80 0 L 62 68 M 44 6 Q 42 22 54 28 Q 56 44 70 42"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="1.2"
+                                    />
+                                </svg>
 
                                 <div className="relative z-10">
                                     <div className="flex items-center justify-between gap-2 mb-3">

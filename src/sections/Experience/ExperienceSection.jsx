@@ -60,13 +60,15 @@ export default function ExperienceSection({ experience, darkMode }) {
                         variant="fadeUp"
                         className="relative"
                     >
-                        {/* Timeline anchor node */}
+                        {/* Web-connected Timeline Anchor Node */}
                         <span
                             aria-hidden="true"
-                            className={`absolute -left-[22px] sm:-left-[34px] top-7 w-3.5 h-3.5 rounded-full bg-red-600 ring-4 ${
-                                darkMode ? 'ring-[#0a0a0c]' : 'ring-[#f8f6f2]'
+                            className={`absolute -left-[25px] sm:-left-[37px] top-6 w-5 h-5 rounded-full border-2 border-red-600 flex items-center justify-center shadow-[0_0_12px_rgba(220,38,38,0.65)] ${
+                                darkMode ? 'bg-[#0a0a0c]' : 'bg-[#f8f6f2]'
                             }`}
-                        />
+                        >
+                            <span className="w-2 h-2 rounded-full bg-red-600" />
+                        </span>
 
                         <div className={`p-5 sm:p-6 md:p-8 rounded-2xl border backdrop-blur-md ${cardSurface}`}>
                             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 pb-5 sm:pb-6 mb-5 sm:mb-6 border-b border-red-600/20">
