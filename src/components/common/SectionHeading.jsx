@@ -6,6 +6,7 @@ import { useReducedMotion } from '../../hooks/useReducedMotion';
 /**
  * Shared animated section header with eyebrow, display heading, and accent bar.
  */
+
 export default function SectionHeading({
     eyebrow,
     title,
@@ -29,9 +30,8 @@ export default function SectionHeading({
                 </span>
             )}
             <h2
-                className={`text-3xl sm:text-4xl md:text-5xl font-black tracking-tight uppercase ${
-                    darkMode ? 'text-white' : 'text-neutral-900'
-                }`}
+                className={`text-3xl sm:text-4xl md:text-5xl font-black tracking-tight uppercase ${darkMode ? 'text-white' : 'text-neutral-900'
+                    }`}
             >
                 {title}
             </h2>
@@ -44,9 +44,8 @@ export default function SectionHeading({
             />
             {subtitle && (
                 <p
-                    className={`max-w-2xl mx-auto text-sm md:text-base leading-relaxed mt-5 sm:mt-6 ${
-                        darkMode ? 'text-neutral-400' : 'text-neutral-600'
-                    }`}
+                    className={`max-w-2xl mx-auto text-sm md:text-base leading-relaxed mt-5 sm:mt-6 ${darkMode ? 'text-neutral-400' : 'text-neutral-600'
+                        }`}
                 >
                     {subtitle}
                 </p>
