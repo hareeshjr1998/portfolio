@@ -76,26 +76,13 @@ export default function Navbar({ darkMode, setDarkMode }) {
                                         />
                                     )}
                                     <span>{link.label}</span>
-
-                                    {/* Animated Spider-Web Underline */}
-                                    <svg
-                                        viewBox="0 0 80 8"
-                                        aria-hidden="true"
-                                        className={`absolute left-2 right-2 -bottom-0.5 h-2 w-[calc(100%-16px)] text-red-600 origin-left transition-transform duration-300 ${
+                                    <span
+                                        className={`absolute left-3 right-3 bottom-0.5 h-[2px] bg-red-600 origin-left transition-transform duration-300 ${
                                             isActive
                                                 ? 'scale-x-100'
                                                 : 'scale-x-0 group-hover:scale-x-100'
                                         }`}
-                                        preserveAspectRatio="none"
-                                    >
-                                        <path
-                                            d="M 0 4 Q 20 1 40 4 Q 60 7 80 4"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            strokeWidth="2"
-                                        />
-                                        <circle cx="40" cy="4" r="2.2" fill="currentColor" />
-                                    </svg>
+                                    />
                                 </a>
                             );
                         })}

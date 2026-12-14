@@ -95,25 +95,12 @@ export default function SkillsSection({ skills, darkMode }) {
                             <TiltCard
                                 maxTilt={4}
                                 scaleOnHover={1.02}
-                                className={`spider-web-card group relative h-full p-4 sm:p-6 rounded-2xl border flex flex-col justify-between transition-colors duration-300 ${
+                                className={`group relative h-full p-4 sm:p-6 rounded-2xl border flex flex-col justify-between transition-colors duration-300 ${
                                     darkMode
                                         ? 'bg-neutral-900/80 border-neutral-800 hover:border-red-600/60 hover:shadow-xl hover:shadow-red-950/25'
                                         : 'bg-white/95 border-neutral-200 hover:border-red-400 shadow-sm hover:shadow-lg'
                                 }`}
                             >
-                                {/* Subtle Corner Web Overlay on Hover */}
-                                <svg
-                                    viewBox="0 0 60 60"
-                                    aria-hidden="true"
-                                    className="pointer-events-none absolute top-0 right-0 w-12 h-12 text-red-600/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                                >
-                                    <path
-                                        d="M 60 0 L 12 8 M 60 0 L 22 36 M 60 0 L 48 48 M 36 4 Q 34 18 42 22 Q 44 34 54 32"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="1.1"
-                                    />
-                                </svg>
                                 <div>
                                     {/* Top Telemetry Row */}
                                     <div className="flex flex-wrap items-center justify-between gap-2 pb-3 sm:pb-4 mb-3 sm:mb-4 border-b border-red-600/15">

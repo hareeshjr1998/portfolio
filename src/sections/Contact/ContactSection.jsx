@@ -64,7 +64,7 @@ export default function ContactSection({ contact, profileName, darkMode }) {
         }
     };
 
-    const contactBadgeClass = `spider-web-card group flex items-center gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-xl border transition-all duration-300 ${
+    const contactBadgeClass = `group flex items-center gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-xl border transition-all duration-300 ${
         darkMode
             ? 'bg-neutral-900/60 border-neutral-800 hover:border-red-600/40'
             : 'bg-neutral-50 border-neutral-200 hover:border-red-300'

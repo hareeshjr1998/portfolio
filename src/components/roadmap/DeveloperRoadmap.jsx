@@ -181,7 +181,7 @@ export default function DeveloperRoadmap({
                                 right: star.right,
                                 animationDelay: `${idx * 0.7}s`,
                             }}
-                            className="web-particle pointer-events-none absolute w-1.5 h-1.5 rounded-full bg-red-400/60"
+                            className="particle-float pointer-events-none absolute w-1.5 h-1.5 rounded-full bg-red-400/60"
                         />
                     ))}
 
@@ -207,7 +207,7 @@ export default function DeveloperRoadmap({
                                 onClick={onReturnToAbout}
                                 className="self-start md:self-auto px-3.5 py-2 rounded-xl border border-red-600/40 bg-red-600/10 hover:bg-red-600/20 text-xs font-mono font-bold uppercase tracking-wider text-red-300 transition-colors cursor-pointer"
                             >
-                                ↑ Swing Back to About
+                                ↑ Back to About
                             </button>
                         )}
                     </div>
